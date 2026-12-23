@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for teacher or student.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "A school class managed by a teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "joinCode": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]+$" },
+        "studentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "name", "grade", "subject", "academicYear", "joinCode", "studentCount", "createdAt", "updatedAt"]
+    },
+    "ClassStudent": {
+      "title": "ClassStudent",
+      "description": "A student roster entry inside a classroom subcollection.",
+      "type": "object",
+      "properties": {
+        "classroomId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "studentCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "contact": { "type": "string", "maxLength": 120 },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classroomId", "teacherId", "fullName", "studentCode", "enrolledAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "A homework assignment issued by a teacher to a class.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classroomId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classroomName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "dueDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "maxScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published", "closed"] },
+        "allowAttachmentNote": { "type": "boolean" },
+        "submissionCount": { "type": "number" },
+        "gradedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classroomId", "classroomName", "title", "description", "dueDate", "maxScore", "status", "allowAttachmentNote", "submissionCount", "gradedCount", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "A student homework submission and grading record.",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "studentCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "attachmentLabel": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 2000 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assignmentId", "teacherId", "studentUid", "studentName", "studentCode", "content", "status", "submittedAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "An online exam with embedded questions (bounded only by Firestore's 1 MiB document size limit).",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classroomId": { "type": "string", "minLength": 0, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "classroomName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subject": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "examCode": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]+$" },
+        "durationMinutes": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "showAnswersAfterSubmit": { "type": "boolean" },
+        "dueDate": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "published", "closed"] },
+        "questionCount": { "type": "number" },
+        "questions": { "type": "array" },
+        "requiredStudentFields": { "type": "array" },
+        "attemptCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classroomId", "classroomName", "title", "subject", "examCode", "durationMinutes", "maxScore", "shuffleQuestions", "shuffleOptions", "showAnswersAfterSubmit", "dueDate", "status", "questionCount", "questions", "attemptCount", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "An exam attempt supporting MCQ, True/False, Short Answer, and Essay responses.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "studentCode": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "studentInfo": { "type": "object" },
+        "textAnswers": { "type": "object" },
+        "manualScores": { "type": "object" },
+        "pendingManualCount": { "type": "number" },
+        "teacherFeedback": { "type": "string", "maxLength": 2000 },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "skippedCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "score": { "type": "number" },
+        "tabSwitches": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "pending_review"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "teacherId", "studentUid", "studentName", "studentCode", "correctCount", "wrongCount", "skippedCount", "totalQuestions", "score", "tabSwitches", "durationSeconds", "status", "submittedAt"]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Reusable multiple-choice question owned by a teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["nhan_biet", "thong_hieu", "van_dung", "van_dung_cao"] },
+        "stem": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "explanation": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "subject", "topic", "difficulty", "stem", "options", "correctIndex", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document containing private email and role."
+    },
+    "/classrooms/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Teacher-owned classroom metadata and join code."
+    },
+    "/classrooms/{classId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/ClassStudent" },
+      "description": "Students enrolled in a classroom, gated by parent classroom teacherId."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Homework assignments issued to classes."
+    },
+    "/assignments/{assignmentId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Student homework submissions and teacher grades."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Online exams with embedded questions (up to Firestore's 1 MiB document size limit)."
+    },
+    "/exams/{examId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Immutable completed exam attempts submitted by students."
+    },
+    "/questionBank/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBankItem" },
+      "description": "Reusable question bank entries owned by a teacher."
+    }
+  }
+}

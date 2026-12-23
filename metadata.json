@@ -1,0 +1,6 @@
+{
+  "name": "GiaoBài — Nền tảng giao bài tập và thi trắc nghiệm online",
+  "description": "Tạo đề thi trắc nghiệm online, giao bài tập về nhà, quản lý lớp học và chấm điểm tự động dành cho giáo viên và học sinh Việt Nam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
