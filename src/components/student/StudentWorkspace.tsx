@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { STUDENT_AVATAR, type WorkspaceState } from '../../data/seedData';
 import type { StudentTab, Submission, UserProfile } from '../../types';
 import { formatDuration } from '../../utils/grading';
+import { HolidayLightsBar } from '../FestiveDecor';
 import { SafeImage } from '../SafeImage';
 
 interface StudentWorkspaceProps {
@@ -96,8 +97,8 @@ export function StudentWorkspace({
 
   const sidebar = (
     <div className="flex flex-col h-full">
-      <div className="px-5 h-16 flex items-center justify-between border-b border-slate-200">
-        <button type="button" onClick={onGoHome} className="text-lg font-bold tracking-tight text-slate-900">
+      <div className="px-5 h-16 flex items-center justify-between border-b border-pine-100">
+        <button type="button" onClick={onGoHome} className="text-lg font-bold tracking-tight text-pine-800">
           GiaoBài
         </button>
         <button type="button" onClick={() => setMobileMenuOpen(false)} aria-label="Đóng menu" className="lg:hidden p-1.5 text-slate-500 rounded-lg">
@@ -155,31 +156,34 @@ export function StudentWorkspace({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
-      <aside className="hidden lg:block w-60 bg-white border-r border-slate-200 shrink-0 sticky top-0 h-screen">
+    <div className="min-h-screen bg-[#faf8f4] flex">
+      <aside className="hidden lg:block w-60 bg-white border-r border-pine-100 shrink-0 sticky top-0 h-screen">
         {sidebar}
       </aside>
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-slate-900/40" onClick={() => setMobileMenuOpen(false)} />
-          <aside className="relative w-64 max-w-[80vw] bg-white h-full border-r border-slate-200 z-10">{sidebar}</aside>
+          <aside className="relative w-64 max-w-[80vw] bg-white h-full border-r border-pine-100 z-10">{sidebar}</aside>
         </div>
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <button type="button" onClick={() => setMobileMenuOpen(true)} aria-label="Mở menu" className="lg:hidden p-2 text-slate-600 rounded-lg">
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="text-sm text-slate-500 truncate">
-              <span>Học sinh</span>
-              <span className="mx-2 text-slate-300">/</span>
-              <span className="font-medium text-slate-900">
-                {NAV_ITEMS.find((i) => i.id === tab)?.label}
-              </span>
+        <header className="sticky top-0 z-20 bg-white border-b border-pine-100">
+          <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <button type="button" onClick={() => setMobileMenuOpen(true)} aria-label="Mở menu" className="lg:hidden p-2 text-slate-600 rounded-lg">
+                <Menu className="w-5 h-5" />
+              </button>
+              <div className="text-sm text-slate-500 truncate">
+                <span>Học sinh</span>
+                <span className="mx-2 text-gold-500">/</span>
+                <span className="font-medium text-pine-900">
+                  {NAV_ITEMS.find((i) => i.id === tab)?.label}
+                </span>
+              </div>
             </div>
           </div>
+          <HolidayLightsBar />
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto space-y-8">

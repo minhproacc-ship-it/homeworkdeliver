@@ -4,20 +4,60 @@
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #d9e6ff;
-  --color-brand-200: #bcd4ff;
-  --color-brand-500: #2563eb;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
-  --color-brand-800: #1e3a8a;
-  --color-brand-900: #172554;
+  /* Festive Nordic Pine & Cranberry Christmas Palette */
+  --color-pine-50: #f2f7f4;
+  --color-pine-100: #dfece5;
+  --color-pine-200: #c1dbcd;
+  --color-pine-300: #93bda7;
+  --color-pine-500: #276953;
+  --color-pine-600: #1d5442;
+  --color-pine-700: #164436;
+  --color-pine-800: #11352a;
+  --color-pine-900: #0b241c;
+
+  --color-cranberry-50: #fdf2f3;
+  --color-cranberry-100: #fae2e6;
+  --color-cranberry-200: #f3c1c9;
+  --color-cranberry-500: #c93044;
+  --color-cranberry-600: #b42336;
+  --color-cranberry-700: #941b2b;
+  --color-cranberry-800: #781724;
+
+  --color-gold-300: #e7c982;
+  --color-gold-400: #d8af58;
+  --color-gold-500: #c5963a;
+  --color-gold-600: #a47926;
+
+  --color-snow-50: #faf8f4;
+  --color-snow-100: #f2eee6;
+
+  /* Harmonize existing blue accents across workspaces to evergreen pine */
+  --color-brand-50: #f2f7f4;
+  --color-brand-100: #dfece5;
+  --color-brand-200: #c1dbcd;
+  --color-brand-500: #276953;
+  --color-brand-600: #1d5442;
+  --color-brand-700: #164436;
+  --color-brand-800: #11352a;
+  --color-brand-900: #0b241c;
+
+  --color-blue-50: #f2f7f4;
+  --color-blue-100: #dfece5;
+  --color-blue-200: #c1dbcd;
+  --color-blue-300: #93bda7;
+  --color-blue-400: #4c8c73;
+  --color-blue-500: #276953;
+  --color-blue-600: #1d5442;
+  --color-blue-700: #164436;
+  --color-blue-800: #11352a;
+  --color-blue-900: #0b241c;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: #faf8f4;
   }
 
   h1, h2, h3, h4 {
@@ -25,7 +65,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #b42336;
     outline-offset: 2px;
   }
 }
@@ -34,9 +74,45 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes christmas-snow-fall {
+  0% {
+    transform: translate3d(0, -16px, 0) scale(0.9);
+  }
+  50% {
+    transform: translate3d(var(--flake-drift, 14px), 52vh, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-drift, 14px) * -0.4), 106vh, 0) scale(0.85);
+  }
+}
+
+@keyframes christmas-twinkle {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+.christmas-flake {
+  animation-name: christmas-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.christmas-twinkle {
+  animation: christmas-twinkle 2.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .christmas-flake {
+    display: none;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

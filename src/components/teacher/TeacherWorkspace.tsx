@@ -21,6 +21,7 @@ import type {
   TeacherTab,
   UserProfile,
 } from '../../types';
+import { HolidayLightsBar } from '../FestiveDecor';
 import { SafeImage } from '../SafeImage';
 import { ScoreHistogram } from '../ScoreHistogram';
 import { TeacherAssignments } from './TeacherAssignments';
@@ -100,11 +101,11 @@ export function TeacherWorkspace({
 
   const sidebarContent = (
     <div className="flex flex-col h-full">
-      <div className="px-5 h-16 flex items-center justify-between border-b border-slate-200">
+      <div className="px-5 h-16 flex items-center justify-between border-b border-pine-100">
         <button
           type="button"
           onClick={onGoHome}
-          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap"
+          className="text-lg font-bold tracking-tight text-pine-800 whitespace-nowrap"
         >
           GiaoBài
         </button>
@@ -175,9 +176,9 @@ export function TeacherWorkspace({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-[#faf8f4] flex">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:block w-60 bg-white border-r border-slate-200 shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-60 bg-white border-r border-pine-100 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
       </aside>
 
@@ -192,34 +193,37 @@ export function TeacherWorkspace({
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Mở menu điều hướng"
-              className="lg:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="text-sm text-slate-500 truncate">
-              <span>Giáo viên</span>
-              <span className="mx-2 text-slate-300">/</span>
-              <span className="font-medium text-slate-900">{activeTabLabel}</span>
-            </div>
-          </div>
-
-          {tab !== 'exams' && (
-            <div className="flex items-center gap-2 shrink-0">
+        <header className="sticky top-0 z-20 bg-white border-b border-pine-100">
+          <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
-                onClick={openQuickExamCreate}
-                className="px-3.5 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Mở menu điều hướng"
+                className="lg:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg"
               >
-                Tạo đề nhanh
+                <Menu className="w-5 h-5" />
               </button>
+              <div className="text-sm text-slate-500 truncate">
+                <span>Giáo viên</span>
+                <span className="mx-2 text-gold-500">/</span>
+                <span className="font-medium text-pine-900">{activeTabLabel}</span>
+              </div>
             </div>
-          )}
+
+            {tab !== 'exams' && (
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={openQuickExamCreate}
+                  className="px-3.5 py-2 text-xs font-medium text-white bg-cranberry-600 hover:bg-cranberry-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  Tạo đề nhanh
+                </button>
+              </div>
+            )}
+          </div>
+          <HolidayLightsBar />
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">

@@ -2,6 +2,7 @@ import { ArrowLeft, ClipboardCheck, Clock } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { Exam } from '../../types';
 import { normalizeStudentInfoFields, validateStudentInfoEntry } from '../../utils/examLink';
+import { HolidayLightsBar, Snowfall } from '../FestiveDecor';
 
 export interface GuestStudentEntry {
   guestUid: string;
@@ -51,40 +52,44 @@ export function ExamEntryGate({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={onExit}
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-slate-900 whitespace-nowrap"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          Quay lại
-        </button>
-        <span className="text-lg font-bold tracking-tight text-slate-900">GiaoBài</span>
-        {isSignedIn ? (
-          <span className="text-xs text-slate-500 truncate max-w-[180px]">
-            {accountLabel || 'Đã đăng nhập'}
-          </span>
-        ) : (
+    <div className="relative min-h-screen bg-gradient-to-b from-pine-50/70 via-snow-50 to-snow-50 flex flex-col overflow-hidden">
+      <Snowfall count={18} variant="light" className="fixed inset-0 z-0" />
+      <header className="relative z-10 bg-white border-b border-pine-100">
+        <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={onOpenGoogleLogin}
-            className="text-xs font-medium text-blue-700 hover:underline whitespace-nowrap"
+            onClick={onExit}
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-pine-900 whitespace-nowrap"
           >
-            Đăng nhập Google
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            Quay lại
           </button>
-        )}
+          <span className="text-lg font-bold tracking-tight text-pine-800">GiaoBài</span>
+          {isSignedIn ? (
+            <span className="text-xs text-slate-500 truncate max-w-[180px]">
+              {accountLabel || 'Đã đăng nhập'}
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenGoogleLogin}
+              className="text-xs font-medium text-pine-700 hover:underline whitespace-nowrap"
+            >
+              Đăng nhập Google
+            </button>
+          )}
+        </div>
+        <HolidayLightsBar />
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-          <div className="space-y-2 border-b border-slate-100 pb-5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700">
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-lg bg-white border border-pine-100 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="space-y-2 border-b border-pine-100/70 pb-5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-cranberry-700">
               <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Thông tin thí sinh</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            <h1 className="text-xl sm:text-2xl font-bold text-pine-900 leading-snug">
               {exam.title}
             </h1>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
@@ -155,7 +160,7 @@ export function ExamEntryGate({
 
             <button
               type="submit"
-              className="w-full py-3 px-4 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+              className="w-full py-3 px-4 text-sm font-semibold text-white bg-cranberry-600 hover:bg-cranberry-700 rounded-lg transition-colors"
             >
               Bắt đầu làm bài
             </button>
