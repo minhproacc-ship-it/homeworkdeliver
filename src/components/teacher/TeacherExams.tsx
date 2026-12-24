@@ -483,10 +483,10 @@ export function TeacherExams({
             <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Thông tin yêu cầu khi chưa đăng nhập
+                  Thông tin học sinh bắt buộc trước khi làm bài
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  Học sinh mở liên kết mà chưa đăng nhập Google sẽ phải điền các mục bên dưới trước khi làm bài.
+                  Tất cả học sinh (kể cả đã đăng nhập Google) đều phải điền các mục bên dưới trước khi bắt đầu làm bài.
                 </p>
               </div>
 

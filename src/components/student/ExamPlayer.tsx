@@ -15,12 +15,13 @@ import type { GuestStudentEntry } from './ExamEntryGate';
 interface ExamPlayerProps {
   exam: Exam;
   profile: UserProfile;
+  isSignedIn?: boolean;
   guestEntry?: GuestStudentEntry | null;
   onExit: () => void;
   onSubmitAttempt: (attempt: ExamAttempt) => void;
 }
 
-export function ExamPlayer({ exam, profile, guestEntry, onExit, onSubmitAttempt }: ExamPlayerProps) {
+export function ExamPlayer({ exam, profile, isSignedIn = false, guestEntry, onExit, onSubmitAttempt }: ExamPlayerProps) {
   const orderedQuestions = useMemo(
     () =>
       exam.shuffleQuestions
@@ -48,7 +49,7 @@ export function ExamPlayer({ exam, profile, guestEntry, onExit, onSubmitAttempt 
     submittedRef.current = true;
     const summary = gradeExam(orderedQuestions, forcedAnswers, exam.maxScore, forcedTextAnswers);
     const elapsed = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
-    const studentUid = guestEntry?.guestUid ?? profile.uid;
+    const studentUid = isSignedIn ? profile.uid : (guestEntry?.guestUid ?? profile.uid);
     const studentName = guestEntry?.displayName ?? profile.displayName;
     const studentCode = guestEntry ? guestEntry.studentCode : (profile.role === 'student' ? '' : 'GV');
     const cleanTextAnswers: Record<string, string> = {};

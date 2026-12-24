@@ -12,6 +12,8 @@ export interface GuestStudentEntry {
 
 interface ExamEntryGateProps {
   exam: Exam;
+  isSignedIn?: boolean;
+  accountLabel?: string;
   onConfirm: (entry: GuestStudentEntry) => void;
   onOpenGoogleLogin: () => void;
   onExit: () => void;
@@ -19,6 +21,8 @@ interface ExamEntryGateProps {
 
 export function ExamEntryGate({
   exam,
+  isSignedIn = false,
+  accountLabel,
   onConfirm,
   onOpenGoogleLogin,
   onExit,
@@ -58,13 +62,19 @@ export function ExamEntryGate({
           Quay lại
         </button>
         <span className="text-lg font-bold tracking-tight text-slate-900">GiaoBài</span>
-        <button
-          type="button"
-          onClick={onOpenGoogleLogin}
-          className="text-xs font-medium text-blue-700 hover:underline whitespace-nowrap"
-        >
-          Đăng nhập Google
-        </button>
+        {isSignedIn ? (
+          <span className="text-xs text-slate-500 truncate max-w-[180px]">
+            {accountLabel || 'Đã đăng nhập'}
+          </span>
+        ) : (
+          <button
+            type="button"
+            onClick={onOpenGoogleLogin}
+            className="text-xs font-medium text-blue-700 hover:underline whitespace-nowrap"
+          >
+            Đăng nhập Google
+          </button>
+        )}
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-10">
@@ -102,7 +112,9 @@ export function ExamEntryGate({
           </div>
 
           <p className="text-sm text-slate-600 leading-relaxed">
-            Bạn chưa đăng nhập. Vui lòng điền thông tin giáo viên yêu cầu bên dưới để bắt đầu làm bài.
+            {isSignedIn
+              ? 'Vui lòng điền đầy đủ thông tin giáo viên yêu cầu bên dưới trước khi bắt đầu làm bài.'
+              : 'Vui lòng điền thông tin giáo viên yêu cầu bên dưới để bắt đầu làm bài.'}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -149,17 +161,19 @@ export function ExamEntryGate({
             </button>
           </form>
 
-          <p className="text-xs text-slate-500 text-center">
-            Hoặc{' '}
-            <button
-              type="button"
-              onClick={onOpenGoogleLogin}
-              className="text-blue-700 font-medium hover:underline"
-            >
-              đăng nhập tài khoản Google
-            </button>{' '}
-            để bỏ qua bước nhập thông tin.
-          </p>
+          {!isSignedIn && (
+            <p className="text-xs text-slate-500 text-center">
+              Hoặc{' '}
+              <button
+                type="button"
+                onClick={onOpenGoogleLogin}
+                className="text-blue-700 font-medium hover:underline"
+              >
+                đăng nhập tài khoản Google
+              </button>{' '}
+              để lưu kết quả theo tài khoản (vẫn cần điền thông tin yêu cầu).
+            </p>
+          )}
         </div>
       </main>
     </div>

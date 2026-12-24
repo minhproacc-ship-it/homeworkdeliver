@@ -437,7 +437,7 @@ export default function App() {
     ? (workspace.exams.find((e) => e.id === activeExamId) ??
       (sharedExam?.id === activeExamId ? sharedExam : null))
     : null;
-  const needsGuestInfo = Boolean(activeExam && isDemo && !bypassEntryGate && !guestEntry);
+  const needsStudentInfo = Boolean(activeExam && !bypassEntryGate && !guestEntry);
 
   return (
     <ErrorBoundary>
@@ -462,9 +462,11 @@ export default function App() {
             </button>
           </div>
         </div>
-      ) : activeExam && needsGuestInfo ? (
+      ) : activeExam && needsStudentInfo ? (
         <ExamEntryGate
           exam={activeExam}
+          isSignedIn={!isDemo}
+          accountLabel={profile.email || profile.displayName}
           onConfirm={(entry) => setGuestEntry(entry)}
           onOpenGoogleLogin={() => setAuthModalOpen(true)}
           onExit={handleExitExam}
@@ -473,6 +475,7 @@ export default function App() {
         <ExamPlayer
           exam={activeExam}
           profile={profile}
+          isSignedIn={!isDemo}
           guestEntry={guestEntry}
           onExit={handleExitExam}
           onSubmitAttempt={handleSubmitAttempt}
