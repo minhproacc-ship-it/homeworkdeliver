@@ -284,7 +284,7 @@ export function LandingPage({
 
       <footer className="bg-white border-t border-pine-100">
         <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 GiaoBài · Phiên bản Giáng sinh. Nền tảng giao bài tập và kiểm tra trực tuyến.</p>
+          <p>© 2026 GiaoBài. Nền tảng giao bài tập và kiểm tra trực tuyến.</p>
           <div className="flex items-center gap-6">
             <a href="#tinh-nang" className="hover:text-pine-800 transition-colors">Tính năng</a>
             <a href="#quy-trinh" className="hover:text-pine-800 transition-colors">Quy trình</a>
